@@ -54,11 +54,16 @@ button,input{font:inherit;color:inherit}button,label[for],input[type=range]{curs
 footer{padding:20px 0 32px;border-top:1px solid var(--line);margin-top:28px;font-size:13px}footer p{margin:4px 0}
 @media(max-width:850px){main,footer{width:calc(100% - 40px)}.workspace{grid-template-columns:1fr 1fr}.choice-panel,.asset{padding:14px}.choices,.assets{gap:9px}}
 @media(max-width:700px){main,footer{width:calc(100% - 32px)}header{margin:18px 0 22px;padding-top:20px}h1{font-size:clamp(33px,8.5vw,48px)}.workspace{grid-template-columns:1fr;margin:18px 0 26px}.choices,.assets{grid-template-columns:1fr}.choice-panel{padding:13px 16px;gap:4px}.choice-title{font-size:21px}.report{gap:17px}.chip,.term span{min-height:44px}.asset{padding:18px}.money input{font-size:38px}.report .lead{font-size:40px}}
+
+details, .plan{margin:22px 0;padding:16px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650} a{color:#006562;text-underline-offset:3px}
+.inputs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.inputs label{display:grid;gap:4px;font-size:14px}.inputs input{width:9em;padding:8px;border:1px solid var(--line);border-radius:4px}
+.plan li{padding:9px 0}.asset a{align-self:flex-start}.asset .principal{margin-top:8px}.market{font-size:15px;max-width:84ch;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Инвестиционный калькулятор</h1><p>Выберите сценарий и посмотрите, как распределится капитал и сколько он может принести.</p></header>
+<header><h1>Инвестиционный калькулятор</h1><p>Сколько оставить на вкладе, какие бумаги купить и когда вернутся деньги? Сравните пять рублёвых портфелей на своей сумме.</p><p class="market">На 9 декабря 2026 года ключевая ставка — 14%. Для вклада берём 13,325%: столько составила средняя максимальная ставка десяти крупнейших по объёму вкладов банков в третьей декаде ноября. Условия вашего банка могут отличаться. Цены бумаг — на закрытие 8 декабря. <a href="https://www.cbr.ru/hd_base/KeyRate/">Ставка ЦБ</a> · <a href="https://www.cbr.ru/statistics/avgprocstav/">Ставки вкладов</a></p></header>
 <fieldset><legend>Сценарий вложений</legend><div class="choices" id="choices"></div></fieldset>
 <div class="workspace">
 <section class="settings" aria-labelledby="settings-title">
@@ -72,24 +77,41 @@ footer{padding:20px 0 32px;border-top:1px solid var(--line);margin-top:28px;font
 <fieldset class="period"><legend>Горизонт вложений</legend><div class="terms" id="terms"></div></fieldset>
 </section>
 <section class="report" aria-labelledby="result-title">
-<div><h2 id="result-title">Доход за первый год</h2><strong id="year-income" class="lead"></strong><span id="yield" class="yield"></span></div>
-<div class="result-row"><span>Средний доход в месяц</span><strong id="monthly"></strong><small id="cash"></small></div>
-<div class="result-row"><span id="end-label"></span><strong id="capital"></strong><small>При ежегодном реинвестировании всего дохода</small></div>
+<div><h2 id="result-title">Результат за первый год</h2><strong id="year-income" class="lead"></strong><span id="yield" class="yield"></span></div>
+<div class="result-row"><span>В среднем за месяц</span><strong id="monthly"></strong><small id="cash"></small></div>
+<div class="result-row"><span id="end-label"></span><strong id="capital"></strong><small>Купоны, дивиденды и номинал при погашении переводим на вклад в конце года.</small></div>
 </section></div>
-<section aria-labelledby="portfolio-title"><h2 id="portfolio-title">Состав портфеля</h2><div class="assets" id="assets"></div></section>
-</main>
-<footer><p>Ставки и просадки заданы для учебного расчёта. Фактический результат может отличаться. Налоги и комиссии в расчёт не входят.</p><p>Не является индивидуальной инвестиционной рекомендацией (ИИР).</p></footer>
+<section aria-labelledby="portfolio-title"><h2 id="portfolio-title">Состав портфеля</h2><p class="hint">Проценты показывают целевые доли, суммы — фактические вложения после округления до целых лотов.</p><div class="assets" id="assets"></div></section>
+<details open><summary>Ставки и допущения</summary><p>Введите условия своего вклада и оценку для всей корзины акций. Исходный сценарий оставляет цены акций на уровне покупки и учитывает нулевые дивиденды. Выплаты по акциям зависят от решений компаний.</p><div class="inputs" id="inputs"></div><p id="rate-error" role="status"></p></details>
+<section class="plan"><h2>План по годам</h2><ol id="plan"></ol></section>
+<details><summary>Как устроен расчёт</summary><p>Покупаем целые лоты. Остаток денег кладём на вклад. Для ОФЗ берём цену закрытия и добавляем накопленный купон. До погашения оцениваем чистую цену по прямой от цены покупки до номинала и прибавляем накопленный с последней выплаты купон. При продаже рыночная цена может оказаться ниже.</p><p>Раз в год начисляем проценты на вклад и добавляем полученные за год выплаты. Внутри года на эти выплаты проценты не начисляем. Ставки из полей действуют весь выбранный срок. Комиссии, налоги и инфляцию модель не вычитает.</p><a id="formula-link" href="https://github.com/DashuZhu/personal-finance-calculator/blob/main/index.html#L142-L173">Формула в исходном коде GitHub</a></details>
+<details><summary>Что меняется при доверительном управлении?</summary><p>В этом калькуляторе бумаги выбираете вы и сделки проводите через брокера. При доверительном управлении вы заключаете договор с управляющей компанией. В договоре согласуете допустимые активы и риск, а решения о сделках принимает управляющий. Попросите показать на вашей сумме плату за управление, вознаграждение за результат и условия вывода денег. Комиссия уменьшает ваш результат даже при том же наборе бумаг. Доходность по договору не гарантирована.</p><a href="https://www.cbr.ru/finorg/">Проверить лицензию управляющего в Банке России</a></details></main>
+<footer><p>Модельные портфели для сравнения. Проверьте цену, размер лота и условия вклада перед сделкой.</p><p>Не является индивидуальной инвестиционной рекомендацией (ИИР).</p></footer>
 <script>
 'use strict';
+// Порядок долей: вклад, ОФЗ 26232, ОФЗ 26242, Сбер, ЛУКОЙЛ, Магнит.
 const strategies = [
-  {name:'Консервативный', description:'Сохранить капитал и регулярно получать проценты и купоны.', risk:'6–18 месяцев · просадка в модели до −4%', weights:[55,35,10]},
-  {name:'Сбалансированный', description:'Совместить доступ к части денег, купоны и рост стоимости акций.', risk:'1–3 года · просадка в модели до −10%', weights:[30,40,30]},
-  {name:'Динамичный', description:'Нарастить капитал за счёт акций и реинвестирования дохода.', risk:'От 3 лет · просадка в модели до −22%', weights:[15,25,60]}
+ {name:'Вклад на год',description:'Деньги понадобятся через год. Проценты зависят от условий банка и даты снятия.',risk:'100% на вкладе',weights:[100,0,0,0,0,0]},
+ {name:'К дате погашения',description:'Короткая ОФЗ вернёт номинал в октябре 2027 года. До этой даты её цена может меняться.',risk:'60% вклад · 40% ОФЗ',weights:[60,40,0,0,0,0]},
+ {name:'Два погашения',description:'Часть денег вернётся в 2027-м, остальное по облигациям — в 2029-м. Между погашениями поступают купоны.',risk:'25% вклад · 75% ОФЗ',weights:[25,35,40,0,0,0]},
+ {name:'Сбалансированный',description:'Половина суммы в облигациях. На акции банка, нефтяной компании и продуктовой сети приходится четверть.',risk:'25% вклад · 50% ОФЗ · 25% акции',weights:[25,20,30,10,8,7]},
+ {name:'С упором на акции',description:'Три компании определяют большую часть результата. Падение их котировок может перекрыть проценты и купоны.',risk:'10% вклад · 25% ОФЗ · 65% акции',weights:[10,5,20,25,22,18]}
 ];
-const instruments = [
-  {name:'Депозиты', color:'#007C79', cashRate:0.17, growthRate:0, description:'Вклады и накопительные счета приносят проценты. В расчёте заложено 17% годовых.'},
-  {name:'Облигации', color:'#17384C', cashRate:0.185, growthRate:0, description:'ОФЗ и облигации надёжных компаний дают купонный доход. Ориентир в модели — 18,5% годовых.'},
-  {name:'Акции', color:'#C96A28', cashRate:0.09, growthRate:0.13, description:'Дивидендные акции и фонды на индекс. В модели 9% дают дивиденды и ещё 13% — рост цены.'}
+const startDate = Date.UTC(2026,11,8);
+const day = 86400000;
+const bonds = [
+ {name:'ОФЗ 26232',id:'SU26232RMFS7',clean:941.30,accrued:10.19,coupon:29.92,dates:['2027-04-07','2027-10-06']},
+ {name:'ОФЗ 26242',id:'SU26242RMFS6',clean:873.51,accrued:23.92,coupon:44.88,dates:['2027-03-03','2027-09-01','2028-03-01','2028-08-30','2029-02-28','2029-08-29']}
+];
+const stocks = [
+ {name:'Сбербанк',id:'SBER',price:278.94,lot:1,why:'Банк. Прибыль зависит от стоимости денег и качества кредитов.'},
+ {name:'ЛУКОЙЛ',id:'LKOH',price:5879.50,lot:1,why:'Нефтяная компания. Выручка чувствительна к цене нефти, курсу рубля и ограничениям экспорта.'},
+ {name:'Магнит',id:'MGNT',price:1534,lot:1,why:'Продуктовая розница. Для прибыли важны затраты на персонал, логистику и товары.'}
+];
+const assumptions = [
+ {id:'deposit',name:'Вклад, % годовых',value:13.325,min:0,max:100},
+ {id:'dividend',name:'Дивиденды, % за год',value:0,min:0,max:100},
+ {id:'growth',name:'Изменение цены акций, % за год',value:0,min:-100,max:100}
 ];
 const get = id => document.getElementById(id);
 const numbers = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
@@ -97,41 +119,98 @@ const percent = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const money = value => numbers.format(value) + ' ₽';
 const yearsLabel = years => years === 1 ? '1 год' : years === 5 ? '5 лет' : years + ' года';
 const plurals = new Intl.PluralRules('ru');
-let amount = 5000000, years = 1, strategy = 1;
+let amount = 5000000, years = 1, strategy = 3;
 const slider = get('slider'), field = get('amount');
 const minimum = Number(slider.min), maximum = Number(slider.max), step = Number(slider.step);
 get('choices').innerHTML = strategies.map((item,index) => `<label class="choice"><input class="sr" type="radio" name="strategy" value="${index}" ${index === strategy ? 'checked' : ''}><span class="choice-panel"><span class="choice-title">${item.name}</span><span class="desc">${item.description}</span><span class="risk">${item.risk}</span></span></label>`).join('');
 get('terms').innerHTML = [1,2,3,5].map(term => `<label class="term"><input class="sr" type="radio" name="term" value="${term}" ${term === years ? 'checked' : ''}><span>${yearsLabel(term)}</span></label>`).join('');
 get('chips').innerHTML = [1,3,5,10,20].map(millions => `<button type="button" class="chip" data-amount="${millions * 1000000}">${millions} млн</button>`).join('');
+get('inputs').innerHTML = assumptions.map(a => `<label>${a.name}<input type="number" step="any" id="${a.id}" min="${a.min}" max="${a.max}" value="${a.value}" required></label>`).join('');
+get('inputs').addEventListener('input',render);
+const exact = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
+function historyLink(id,market,board) {
+  return 'https://iss.moex.com/iss/history/engines/stock/markets/'+market+'/boards/'+board+'/securities/'+id+'.html?from=2026-12-08&till=2026-12-08';
+}
+function allocate(sum,weights) {
+  const count = (weight,price) => Math.floor(sum*weight/100/price);
+  const debt = bonds.map((b,i)=>count(weights[i+1],b.clean+b.accrued));
+  const equity = stocks.map((s,i)=>count(weights[i+3],s.price*s.lot)*s.lot);
+  const bank = sum-debt.reduce((v,n,i)=>v+n*(bonds[i].clean+bonds[i].accrued),0)-equity.reduce((v,n,i)=>v+n*stocks[i].price,0);
+  return {debt,equity,bank};
+}
+// ФОРМУЛА. Каждый шаг — год владения. Денежные выплаты и возврат номинала учитываются отдельно.
+function projectPortfolio(book, rates, term) {
+  let bank = book.bank;
+  let equity = stocks.reduce((total,s,i)=>total+s.price*book.equity[i],0);
+  const rows = [];
+  for(let year=1; year<=term; year++) {
+    const begin = Date.UTC(2025+year,11,8), end = Date.UTC(2026+year,11,8);
+    let cash = bank*rates.deposit + equity*rates.dividend;
+    let redemption = 0, debtValue = 0;
+    const events = [];
+    bonds.forEach((b,i)=>{
+      const units = book.debt[i];
+      if (!units) return;
+      const dates = b.dates.map(d=>Date.parse(d));
+      const maturity = dates[dates.length-1];
+      cash += units*b.coupon*dates.filter(d=>d>begin && d<=end).length;
+      if (maturity>begin && maturity<=end) {
+        redemption += units*1000;
+        events.push(b.name+' погашается '+new Date(maturity).toLocaleDateString('ru-RU',{timeZone:'UTC'})+'. На вклад перейдёт '+money(units*1000)+' номинала.');
+      }
+      if (end<maturity) {
+        const clean = b.clean+(1000-b.clean)*(end-startDate)/(maturity-startDate);
+        const nextCoupon = dates.find(d=>d>end);
+        const accrued = b.coupon*(1-(nextCoupon-end)/(182*day));
+        debtValue += units*(clean+accrued);
+      }
+    });
+    equity *= 1+rates.growth;
+    bank += cash+redemption;
+    rows.push({cash,total:bank+debtValue+equity,bank,equity,debtValue,events});
+  }
+  return rows;
+}
 function render() {
   const valid = amount !== null;
-  const weights = strategies[strategy].weights;
-  const formatted = value => valid ? money(value) : '—';
-  let annualIncome = 0, cashIncome = 0;
-  get('assets').innerHTML = instruments.map((item,index) => {
-    const share = weights[index];
-    const principal = (amount ?? 0) * share / 100;
-    const payouts = principal * item.cashRate;
-    const income = payouts + principal * item.growthRate;
-    annualIncome += income;
-    cashIncome += payouts;
-    let note = '';
-    if (valid && index === 0) {
-      const banks = Math.ceil(principal / 1400000);
-      const word = {one:'банк',few:'банка',many:'банков'}[plurals.select(banks)];
-      note = `<p class="hint">По лимиту АСВ 1,4 млн ₽ на банк для суммы вклада: ${banks} ${word}. Начисленные проценты тоже входят в лимит.</p>`;
-    }
-    if (valid && item.growthRate) note = `<p class="hint">В том числе дивиденды — ${money(payouts)}, рост цены — ${money(principal * item.growthRate)}.</p>`;
-    return `<article class="asset" style="--color:${item.color}"><div class="asset-head"><h3>${item.name}</h3><span class="share">${share}%</span></div><div class="track" aria-hidden="true"><span class="fill" style="width:${share}%"></span></div><b class="principal">${formatted(principal)}</b><p class="detail">${item.description}</p><div class="earnings">Доход за год · <b>${formatted(income)}</b>${note}</div></article>`;
+  const ratesValid = assumptions.every(a=>get(a.id).validity.valid);
+  const rates = Object.fromEntries(assumptions.map(a=>[a.id,get(a.id).valueAsNumber/100]));
+  get('rate-error').textContent = ratesValid ? '' : 'Проверьте ставки: для вклада и дивидендов допустимы 0–100%, для изменения цены — от −100% до 100%.';
+  const w = strategies[strategy].weights, book = allocate(amount??0,w);
+  const rows = valid && ratesValid ? projectPortfolio(book,rates,years) : [];
+  const first = rows[0], last = rows[rows.length-1];
+  const result = first ? first.total-amount : 0;
+  get('year-income').textContent = first ? money(result) : '—';
+  get('yield').textContent = first ? percent.format(result/amount*100)+'% за год по модели' : 'Проверьте параметры расчёта';
+  get('monthly').textContent = first ? money(result/12) : '—';
+  get('cash').textContent = 'Проценты, купоны и дивиденды в среднем — '+(first ? money(first.cash/12) : '—');
+  get('capital').textContent = last ? money(last.total) : '—';
+  get('end-label').textContent = 'Капитал через '+yearsLabel(years);
+  const cards = [];
+  function card(name,budget,share,detail,url,label,color) {
+    return `<article class="asset" style="--color:${color}"><div class="asset-head"><h3>${name}</h3><span>${share}%</span></div><div class="track"><span class="fill" style="width:${share}%"></span></div><b class="principal">${valid?exact(budget):'—'}</b><p class="detail">${detail}</p><a href="${url}">${label}</a></article>`;
+  }
+  const bankText=valid?' Если разделить первоначальный вклад поровну и оставить место для процентов первого года, число банков при лимите 1,4 млн ₽ — '+Math.ceil(book.bank*(1+(ratesValid?rates.deposit:0))/1400000)+'.':'';
+  cards.push(card('Рублёвый вклад',book.bank,w[0],'Сюда входит остаток после покупки целых лотов. Сверьте ставку, срок и условия досрочного снятия.'+(ratesValid?bankText:''),'https://www.asv.org.ru/insurance','Страхование вкладов','#007C79'));
+  bonds.forEach((b,i)=>{
+    if(!w[i+1])return;
+    cards.push(card(b.name,book.debt[i]*(b.clean+b.accrued),w[i+1],(valid?book.debt[i]+' шт. · ':'')+'Цена '+exact(b.clean)+' + накопленный купон '+exact(b.accrued)+'. Купон '+exact(b.coupon)+' каждые 182 дня. Погашение '+new Date(b.dates.at(-1)).toLocaleDateString('ru-RU',{timeZone:'UTC'})+'.',historyLink(b.id,'bonds','TQOB'),'Торги на Мосбирже','#17384C'));
+  });
+  stocks.forEach((s,i)=>{
+    if(!w[i+3])return;
+    cards.push(card(s.name,book.equity[i]*s.price,w[i+3],s.id+' · '+(valid?book.equity[i]+' шт. по ':'цена ')+exact(s.price)+'. '+s.why,historyLink(s.id,'shares','TQBR'),'Торги на Мосбирже','#C96A28'));
+  });
+  get('assets').innerHTML = cards.join('');
+  get('plan').innerHTML = rows.map((r,i)=>{
+    const year=2027+i;
+    let action=i===0?'При покупке сверьте цену бумаг и ставку банка. ':'При продлении вклада проверьте новую ставку и пересчитайте оставшийся срок. ';
+    if(r.events.length) action+=r.events.join(' ')+' ';
+    if(r.debtValue>0)action+='Оставшиеся ОФЗ продолжают платить купоны. ';
+    if(r.equity>0)action+=i===years-1?'Если деньги нужны к концу срока, заранее определите дату продажи акций. ':'Сверьте фактические дивиденды с расчётом. ';
+    if(i===years-1 && r.debtValue>0)action+='Для вывода всей суммы до погашения придётся продать оставшиеся ОФЗ по рыночной цене. ';
+    return `<li><strong>Декабрь ${year} · ${money(r.total)}</strong><br>${action}<br>На вкладе ${money(r.bank)} · ОФЗ ${money(r.debtValue)} · акции ${money(r.equity)}.</li>`;
   }).join('');
-  const rate = valid ? annualIncome / amount : 0;
-  get('year-income').textContent = formatted(annualIncome);
-  get('yield').textContent = valid ? percent.format(rate * 100) + '% годовых по портфелю' : 'Введите сумму для расчёта';
-  get('monthly').textContent = formatted(annualIncome / 12);
-  get('cash').textContent = 'Из них деньгами без продажи акций — ' + formatted(cashIncome / 12);
-  get('end-label').textContent = 'Капитал через ' + yearsLabel(years);
-  get('capital').textContent = formatted(amount * (1 + rate) ** years);
-  document.querySelectorAll('.chip').forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.amount) === amount));
+  document.querySelectorAll('.chip').forEach(button=>button.setAttribute('aria-pressed', Number(button.dataset.amount)===amount));
 }
 function setAmount(value, formatField) {
   amount = value;

@@ -59,15 +59,39 @@ details, .plan{margin:22px 0;padding:16px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:650} a{color:#006562;text-underline-offset:3px}
 .inputs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.inputs label{display:grid;gap:4px;font-size:14px}.inputs input{width:9em;padding:8px;border:1px solid var(--line);border-radius:4px}
 .plan li{padding:9px 0}.asset a{align-self:flex-start}.asset .principal{margin-top:8px}.market{font-size:15px;max-width:84ch;color:var(--muted)}
-.result-row small.tax-alert,.tax-alert{background:#fff0d9;color:#543914;border-radius:6px;padding:8px 12px}.tax-fields input{width:100%;max-width:16em}.tax-fields label{min-width:0}.tax-fields{display:grid}.tax-note{max-width:76ch}</style>
+.result-row small.tax-alert,.tax-alert{background:#fff0d9;color:#543914;border-radius:6px;padding:8px 12px}.tax-fields input{width:100%;max-width:16em}.tax-fields label{min-width:0}.tax-fields{display:grid}.tax-note{max-width:76ch}:root{color-scheme:dark;--paper:#101714;--ink:#f1f1df;--line:#3a4840;--muted:#b3beb3;--soft:#253c31;--teal:#b5df9e;--panel:#19221d}
+body{background:var(--paper)}main,footer{width:min(1190px,calc(100% - 48px))}
+header{border:0;margin:0 0 24px;padding-top:0}header nav{display:flex;gap:26px;padding:13px 0;border-bottom:1px solid var(--line);margin-bottom:26px}header nav a{color:var(--muted);font-size:14px;padding:8px 0;text-decoration:none}header nav a:hover,a:hover{text-decoration:underline;color:white}
+h1{font-size:clamp(34px,4.4vw,62px)} a{color:#c1e6af}h2,legend{font-size:26px}
+.workspace{border:0;gap:18px;background:transparent;overflow:visible;align-items:start;grid-template-columns:0.94fr 1.06fr}
+.settings,.report,.asset{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.1vw,30px)}
+.report{color:var(--ink);display:block;background:#202d24;border-top:3px solid var(--teal)}
+.report h2{margin-bottom:18px}.report .yield{color:var(--teal);margin:7px 0;text-align:right}
+.ledger>div,dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0}
+.ledger strong{font-size:clamp(20px,2.4vw,30px);font-weight:550;letter-spacing:-.03em}.ledger>div:nth-child(2) strong{color:#edba8a}
+.ledger .net{border-top:1px solid #728271;margin-top:8px;padding-top:16px;color:#d2edb4;font-weight:650}
+.net strong{font-size:clamp(32px,3.8vw,52px)}.result-row{margin-top:16px;border-color:var(--line)}.result-row small{color:var(--muted)}
+#tax-risk{color:#ccd7c8;font-size:14px}.tax-alert,#tax-risk.tax-alert{color:#ffe0ac;background:#443823}
+details{margin:14px 0 0;padding:12px 0 0}.audit{border:1px solid #546753;border-radius:8px;padding:12px 16px}.audit dl{font-size:14px;margin:6px 0}.audit dt{color:#c2d0c3}.audit dd{margin:0;text-align:right}.audit dl>div{padding:4px 0}
+.income-box{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.income-box h3{margin-bottom:10px;font-size:23px}
+input:not([type=range]):not([type=radio]),select{color:var(--ink);background:#101813;border:1px solid #606e60;border-radius:5px;font:inherit;min-height:44px;padding:7px 10px;max-width:100%}
+.money input#amount{background:transparent;border:0;font-size:clamp(30px,3.4vw,44px);padding:0}.money{border-color:var(--line)}
+.inline{display:flex;gap:6px;margin-top:5px}.inline input{min-width:0;width:100%}.inline select{flex-shrink:0}select{cursor:pointer}.select-label{display:block;margin:16px 0 5px}#strategy,#equity-case{width:100%}
+.chip,.term span{background:#202b23;color:var(--ink);min-height:44px}.chip[aria-pressed=true],.term input:checked+span{background:#c9e6ac;border-color:transparent;color:#182418}
+.chips{gap:6px}.track{background:#344139}.asset-head h3{font-size:22px}.asset .principal{font-weight:550}
+.hint,.detail{line-height:1.45}.error,#tax-error,#rate-error{color:#ffc49c}p:empty{margin:0}
+.skip{position:absolute;left:8px;top:-100px;background:#243326;padding:12px}.skip:focus{top:0}
+:focus-visible,input[type=radio]:focus-visible + span{outline:2px solid #d5f7a5;outline-offset:3px}::selection{background:#b4d99e;color:#132416}
+@media(max-width:760px){main,footer{width:calc(100% - 28px)}.workspace{grid-template-columns:1fr;gap:12px}.assets{grid-template-columns:1fr}.settings,.report{padding:18px}.ledger .net{align-items:center}header nav{margin-bottom:16px}.net strong{font-size:32px}.report .yield{text-align:left}}
+</style>
 </head>
 <body>
 <main>
-<header><h1>Инвестиционный калькулятор</h1><p>Сколько оставить на вкладе, какие бумаги купить и когда вернутся деньги? Сравните пять рублёвых портфелей на своей сумме.</p><p class="market">На 9 декабря 2026 года ключевая ставка — 14%. Для вклада берём 13,325%: столько составила средняя максимальная ставка десяти крупнейших по объёму вкладов банков в третьей декаде ноября. Условия вашего банка могут отличаться. Цены бумаг — на закрытие 8 декабря. <a href="https://www.cbr.ru/hd_base/KeyRate/">Ставка ЦБ</a> · <a href="https://www.cbr.ru/statistics/avgprocstav/">Ставки вкладов</a></p></header>
-<fieldset><legend>Сценарий вложений</legend><div class="choices" id="choices"></div></fieldset>
+<a class="skip" href="#settings-title">К параметрам</a>
+<header><nav aria-label="Разделы"><a href="#result-title">Результат</a><a href="#portfolio-title">Портфель</a><a href="#plan-title">План по годам</a></nav><h1>Инвестиционный калькулятор</h1><p>Сравните портфели и посмотрите, сколько останется после налога.</p></header>
 <div class="workspace">
 <section class="settings" aria-labelledby="settings-title">
-<h2 id="settings-title">Параметры расчёта</h2>
+<h2 id="settings-title">Ваши вложения</h2>
 <label class="field-label" for="amount">Сумма вложений</label>
 <div class="money"><input id="amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="amount-error" value="5 000 000"><span aria-hidden="true">₽</span></div>
 <p class="error" id="amount-error" role="status" hidden></p>
@@ -75,22 +99,28 @@ summary{cursor:pointer;font-weight:650} a{color:#006562;text-underline-offset:3p
 <div class="ends"><span>100 тыс. ₽</span><span>25 млн ₽</span></div>
 <div class="chips" id="chips" role="group" aria-label="Быстрый выбор суммы"></div>
 <fieldset class="period"><legend>Горизонт вложений</legend><div class="terms" id="terms"></div></fieldset>
-<details open><summary>Доходы для НДФЛ</summary><p class="hint">Для налогового резидента РФ с обычным брокерским счётом. Укажите доходы за календарный год вне этого портфеля.</p>
-<div class="inputs tax-fields" id="tax-inputs"><label>Зарплата и другие доходы общей шкалы, ₽<input id="outside" type="number" value="0" min="0" max="1000000000000" step="any" required></label>
-<label>Проценты по другим российским вкладам, ₽<input id="outside-interest" type="number" value="0" min="0" max="1000000000000" step="any" required></label>
-<label id="future-limit-label" hidden>Лимит процентов на год с 2028-го, прогноз, ₽<input id="future-limit" type="number" value="160000" min="0" max="10000000" step="any" required></label></div>
-<p class="hint">Первое поле — годовая облагаемая сумма после применимых вычетов, до удержания НДФЛ. Проценты по другим вкладам введите отдельно до применения лимита. Для нескольких лет повторяем введённые доходы ежегодно.</p><p id="tax-error" role="status"></p></details></section>
+<label class="field-label select-label" for="strategy">Портфель</label><select id="strategy"></select><p class="hint" id="strategy-info"></p>
+<section class="income-box" id="tax-inputs"><h3>Ваш доход для НДФЛ</h3>
+<label class="field-label" for="outside">Зарплата до налога, ₽</label>
+<div class="inline"><input id="outside" type="number" min="0" max="1000000000000" step="any" value="0" required aria-describedby="salary-help"><select id="salary-period" aria-label="Период зарплаты"><option value="1">за год</option><option value="12">за месяц</option></select></div>
+<p class="hint" id="salary-help">Возьмите начисленную зарплату из расчётного листка. Для прошлого года используйте налоговую базу из справки о доходах. Если уже учли вычеты, введите базу после них.</p>
+<details><summary>Другие доходы и проценты</summary><div class="inputs tax-fields">
+<label>Премии и другие облагаемые доходы за год, ₽<input id="extra" type="number" value="0" min="0" max="1000000000000" step="any" required></label><p class="hint">Добавьте доходы общей шкалы, которые ещё не вошли в поле зарплаты. Доход от этого портфеля калькулятор прибавит сам.</p>
+<label>Проценты по другим российским вкладам за год, ₽<input id="outside-interest" type="number" value="0" min="0" max="1000000000000" step="any" required></label><p class="hint">Выплаченные проценты есть в выписке банка. За прошлый год их можно посмотреть в личном кабинете ФНС: «Доходы» → «Сведения о доходах» → «Банковские вклады». <a href="https://www.nalog.gov.ru/rn30/news/activities_fts/16643232/">Инструкция ФНС</a></p>
+<label id="future-limit-label">Необлагаемые проценты с 2028 года, прогноз на год, ₽<input id="future-limit" type="number" value="160000" min="0" max="10000000" step="any" required></label></div></details><p class="hint" id="income-summary"></p><p id="tax-error" role="status"></p></section>
+<details><summary>Изменить ставку вклада и сценарий для акций</summary><p>Введите условия своего вклада и оценку для всей корзины акций. Исходный сценарий оставляет цены акций на уровне покупки и учитывает нулевые дивиденды. Выплаты по акциям зависят от решений компаний.</p><label class="field-label" for="equity-case">Сценарий акций</label><select id="equity-case"><option value="custom">Свои значения</option><option value="flat" selected>Цена без изменений · дивиденды 0%</option><option value="down">Снижение цены на 20% · дивиденды 0%</option><option value="up">Рост цены на 10% · дивиденды 3%</option></select><p class="hint">Это примеры для проверки результата при разных условиях.</p><div class="inputs" id="inputs"></div><p id="rate-error" role="status"></p></details></section>
 <section class="report" aria-labelledby="result-title">
-<div><h2 id="result-title">За первый год после НДФЛ</h2><strong id="year-income" class="lead"></strong><span id="yield" class="yield"></span></div>
-<div class="result-row"><span>Результат до налога</span><strong id="gross"></strong></div>
-<div class="result-row"><span>Вычитаем НДФЛ портфеля</span><strong id="tax"></strong><small id="tax-risk" aria-live="polite"></small></div>
-<div class="result-row"><span>В среднем за месяц</span><strong id="monthly"></strong><small id="cash"></small></div>
+<h2 id="result-title">Результат за 2027 год</h2>
+<div class="ledger"><div><span>До налога</span><strong id="gross"></strong></div><div><span>Вычитаем НДФЛ</span><strong id="tax"></strong></div><div class="net"><span>После налога</span><strong id="year-income"></strong></div></div>
+<p class="yield" id="yield"></p><p id="tax-risk" aria-live="polite"></p>
+<details class="audit" open><summary>Откуда взялся НДФЛ</summary><div id="tax-detail"></div><p class="hint">Для налогового резидента РФ на обычном брокерском счёте. <a href="https://base.garant.ru/415371341/">Закон № 363-ФЗ, ст. 2</a></p></details>
+<div class="result-row"><span>После НДФЛ в среднем за месяц</span><strong id="monthly"></strong><small id="cash"></small></div>
 <div class="result-row"><span id="end-label"></span><strong id="capital"></strong><small>Купоны, дивиденды и номинал при погашении переводим на вклад в конце года.</small></div>
 </section></div>
 <section aria-labelledby="portfolio-title"><h2 id="portfolio-title">Состав портфеля</h2><p class="hint">Проценты показывают целевые доли, суммы — фактические вложения после округления до целых лотов.</p><div class="assets" id="assets"></div></section>
-<details open><summary>Ставки и допущения</summary><p>Введите условия своего вклада и оценку для всей корзины акций. Исходный сценарий оставляет цены акций на уровне покупки и учитывает нулевые дивиденды. Выплаты по акциям зависят от решений компаний.</p><div class="inputs" id="inputs"></div><p id="rate-error" role="status"></p></details>
-<section class="plan"><h2>План по годам</h2><ol id="plan"></ol></section>
-<details><summary>Как устроен расчёт</summary><p>Покупаем целые лоты. Остаток денег кладём на вклад. Для ОФЗ берём цену закрытия и добавляем накопленный купон. До погашения оцениваем чистую цену по прямой от цены покупки до номинала и прибавляем накопленный с последней выплаты купон. При продаже рыночная цена может оказаться ниже.</p><p>Раз в год начисляем проценты на вклад и добавляем полученные за год выплаты. Внутри года на эти выплаты проценты не начисляем. Ставки из полей действуют весь выбранный срок. Комиссии и инфляцию модель не учитывает.</p><p>Для выплат с 2027 года считаем разницу между НДФЛ со всех указанных доходов и НДФЛ без портфеля. Для шкалы 13/15/18/20/22% пороги составляют 2,4, 5, 20 и 50 млн ₽ в год. В 2027 году первые 160 000 ₽ процентов по всем российским вкладам вместе освобождены от НДФЛ. С 2028 года лимит зависит от максимальной ключевой ставки на первые числа месяцев предыдущего года. Начальное значение для будущих лет — предположение.</p><p>В первый год все выплаты модели приходятся на 2027 год. Налог резервируем в конце каждого года перед реинвестированием. Фактическое удержание банком или брокером и доплата по уведомлению ФНС могут приходиться на другие даты. Облагаем дивиденды, купоны за вычетом уплаченного при покупке НКД и прибыль при погашении. Доход от переоценки открытых позиций попадёт в налоговую базу при продаже. Итог показывает стоимость портфеля при сохранении этих бумаг. Льготы ИИС, долгосрочного владения и перенос убытков в модель не входят. <a href="https://base.garant.ru/415371341/">Закон № 363-ФЗ от 30.11.2026</a></p><a id="formula-link" href="https://github.com/DashuZhu/personal-finance-calculator/blob/main/index.html#L147-L210">Формула в исходном коде GitHub</a></details>
+
+<section class="plan"><h2 id="plan-title">План по годам</h2><ol id="plan"></ol></section>
+<details><summary>Рыночные данные на 9 декабря 2026 года</summary><p class="market">На 9 декабря 2026 года ключевая ставка — 14%. Для вклада берём 13,325%: столько составила средняя максимальная ставка десяти крупнейших по объёму вкладов банков в третьей декаде ноября. Условия вашего банка могут отличаться. Цены бумаг — на закрытие 8 декабря. <a href="https://www.cbr.ru/hd_base/KeyRate/">Ставка ЦБ</a> · <a href="https://www.cbr.ru/statistics/avgprocstav/">Ставки вкладов</a></p></details><details><summary>Как устроен расчёт</summary><p>Покупаем целые лоты. Остаток денег кладём на вклад. Для ОФЗ берём цену закрытия и добавляем накопленный купон. До погашения оцениваем чистую цену по прямой от цены покупки до номинала и прибавляем накопленный с последней выплаты купон. При продаже рыночная цена может оказаться ниже.</p><p>Раз в год начисляем проценты на вклад и добавляем полученные за год выплаты. Внутри года на эти выплаты проценты не начисляем. Ставки из полей действуют весь выбранный срок. Комиссии и инфляцию модель не учитывает.</p><p>Для выплат с 2027 года считаем разницу между НДФЛ со всех указанных доходов и НДФЛ без портфеля. Для шкалы 13/15/18/20/22% пороги составляют 2,4, 5, 20 и 50 млн ₽ в год. В 2027 году первые 160 000 ₽ процентов по всем российским вкладам вместе освобождены от НДФЛ. С 2028 года лимит зависит от максимальной ключевой ставки на первые числа месяцев предыдущего года. Начальное значение для будущих лет — предположение.</p><p>В первый год все выплаты модели приходятся на 2027 год. Налог резервируем в конце каждого года перед реинвестированием. Фактическое удержание банком или брокером и доплата по уведомлению ФНС могут приходиться на другие даты. Облагаем дивиденды, купоны за вычетом уплаченного при покупке НКД и прибыль при погашении. Доход от переоценки открытых позиций попадёт в налоговую базу при продаже. Итог показывает стоимость портфеля при сохранении этих бумаг. Льготы ИИС, долгосрочного владения и перенос убытков в модель не входят. <a href="https://base.garant.ru/415371341/">Закон № 363-ФЗ от 30.11.2026</a></p><a id="formula-link" href="https://github.com/DashuZhu/personal-finance-calculator/blob/main/index.html#L183-L246">Формула в исходном коде GitHub</a></details>
 <details><summary>Что меняется при доверительном управлении?</summary><p>В этом калькуляторе бумаги выбираете вы и сделки проводите через брокера. При доверительном управлении вы заключаете договор с управляющей компанией. В договоре согласуете допустимые активы и риск, а решения о сделках принимает управляющий. Попросите показать на вашей сумме плату за управление, вознаграждение за результат и условия вывода денег. Комиссия уменьшает ваш результат даже при том же наборе бумаг. Доходность по договору не гарантирована.</p><a href="https://www.cbr.ru/finorg/">Проверить лицензию управляющего в Банке России</a></details></main>
 <footer><p>Модельные портфели для сравнения. Проверьте цену, размер лота и условия вклада перед сделкой.</p><p>Не является индивидуальной инвестиционной рекомендацией (ИИР).</p></footer>
 <script>
@@ -128,11 +158,17 @@ const plurals = new Intl.PluralRules('ru');
 let amount = 5000000, years = 1, strategy = 3;
 const slider = get('slider'), field = get('amount');
 const minimum = Number(slider.min), maximum = Number(slider.max), step = Number(slider.step);
-get('choices').innerHTML = strategies.map((item,index) => `<label class="choice"><input class="sr" type="radio" name="strategy" value="${index}" ${index === strategy ? 'checked' : ''}><span class="choice-panel"><span class="choice-title">${item.name}</span><span class="desc">${item.description}</span><span class="risk">${item.risk}</span></span></label>`).join('');
+get('strategy').innerHTML = strategies.map((item,i)=>`<option value="${i}">${item.name}</option>`).join('');
+get('strategy').value = strategy;
+get('equity-case').addEventListener('change',()=>{
+  const preset = {flat:[0,0],down:[-20,0],up:[10,3]}[get('equity-case').value];
+  if (preset) {get('growth').value=preset[0];get('dividend').value=preset[1];}
+  render();
+});
 get('terms').innerHTML = [1,2,3,5].map(term => `<label class="term"><input class="sr" type="radio" name="term" value="${term}" ${term === years ? 'checked' : ''}><span>${yearsLabel(term)}</span></label>`).join('');
 get('chips').innerHTML = [1,3,5,10,20].map(millions => `<button type="button" class="chip" data-amount="${millions * 1000000}">${millions} млн</button>`).join('');
 get('inputs').innerHTML = assumptions.map(a => `<label>${a.name}<input type="number" step="any" id="${a.id}" min="${a.min}" max="${a.max}" value="${a.value}" required></label>`).join('');
-get('inputs').addEventListener('input',render);
+get('inputs').addEventListener('input',event=>{if(event.target.id!=='deposit')get('equity-case').value='custom';render();});
 const exact = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
 function historyLink(id,market,board) {
   return 'https://iss.moex.com/iss/history/engines/stock/markets/'+market+'/boards/'+board+'/securities/'+id+'.html?from=2026-12-08&till=2026-12-08';
@@ -165,9 +201,9 @@ function portfolioTax(settings,year,interest,securities) {
   const risk = crossed.map(b=>'Порог '+money(b.from)+' пройден.').join(' ');
   const status = 'Общая база '+money(after)+'. '+(after>0?'Верхняя часть дохода облагается по ставке '+band.rate+'%. ':'')+
     (next?'До ставки '+next.rate+'% — '+money(next.from-after)+'.':'Достигнута верхняя ступень шкалы.');
-  return {tax,after,risk,status};
+  return {tax,before,after,interest,securities,limit,risk,status};
 }
-get('tax-inputs').addEventListener('input',render);
+get('tax-inputs').addEventListener('input',render); get('salary-period').addEventListener('change',render);
 // ФОРМУЛА. Каждый шаг — год владения. Денежные выплаты и возврат номинала учитываются отдельно.
 function projectPortfolio(book, rates, term, settings) {
   let bank = book.bank;
@@ -215,14 +251,33 @@ function render() {
   get('rate-error').textContent = ratesValid ? '' : 'Проверьте ставки: для вклада и дивидендов допустимы 0–100%, для изменения цены — от −100% до 100%.';
   const w = strategies[strategy].weights, book = allocate(amount??0,w);
   get('future-limit-label').style.display = years>1 ? 'grid' : 'none';
-  const taxValid = ['outside','outside-interest',...(years>1?['future-limit']:[])].every(id=>get(id).validity.valid);
+  const taxValid = ['outside','extra','outside-interest',...(years>1?['future-limit']:[])].every(id=>get(id).validity.valid);
   get('tax-error').textContent = taxValid ? '' : 'Введите годовую сумму в рублях: доход до 1 трлн, прогноз лимита до 10 млн. Для отсутствующего дохода укажите 0.';
-  const settings = {outside:get('outside').valueAsNumber,interest:get('outside-interest').valueAsNumber,futureLimit:get('future-limit').valueAsNumber};
+  const settings = {outside:get('outside').valueAsNumber*Number(get('salary-period').value)+get('extra').valueAsNumber,interest:get('outside-interest').valueAsNumber,futureLimit:get('future-limit').valueAsNumber};
+  get('strategy-info').textContent = strategies[strategy].risk+'. '+strategies[strategy].description;
+  get('income-summary').textContent = taxValid ? 'Доход вне портфеля за год: '+money(settings.outside)+'. Проценты по другим вкладам: '+money(settings.interest)+'.' : '';
   const rows = valid && ratesValid && taxValid ? projectPortfolio(book,rates,years,settings) : [];
   const first = rows[0], last = rows[rows.length-1];
   const result = first ? first.total-amount : 0;
   get('gross').textContent = first ? money(result+first.assessment.tax) : '—';
   get('tax').textContent = first ? money(first.assessment.tax) : '—';
+  const detail = get('tax-detail');
+  if (first) {
+    const a=first.assessment;
+    const free=Math.min(a.interest,Math.max(0,a.limit-settings.interest));
+    const lines=[
+      ['Облагаемые доходы вне портфеля',money(a.before)],
+      ['Проценты по вкладу в портфеле',money(a.interest)],
+      ['Из них освобождены от НДФЛ',money(free)],
+      ['Облагаемый доход по бумагам',money(a.securities)],
+      ['Итого облагается за год',money(a.after)]
+    ];
+    for (const [i,band] of taxBands.entries()) {
+      const part=Math.max(0,Math.min(a.after,taxBands[i+1]?.from??Infinity)-Math.max(a.before,band.from));
+      if(part>0) lines.push([money(part)+' × '+band.rate+'%',exact(part*band.rate/100)]);
+    }
+    detail.innerHTML='<dl>'+lines.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl><p class="hint">НДФЛ со всех доходов ('+money(progressiveTax(a.after))+') минус НДФЛ без портфеля ('+money(progressiveTax(a.before))+') = '+money(a.tax)+'. Лимит процентов по всем вкладам в 2027 году — 160 000 ₽.</p>';
+  } else detail.textContent='Проверьте введённые значения.';
   const risk = get('tax-risk');
   risk.textContent = first ? [first.assessment.risk,first.assessment.status].filter(Boolean).join(' ') : '';
   risk.classList.toggle('tax-alert',Boolean(first?.assessment.risk));
@@ -237,14 +292,14 @@ function render() {
     return `<article class="asset" style="--color:${color}"><div class="asset-head"><h3>${name}</h3><span>${share}%</span></div><div class="track"><span class="fill" style="width:${share}%"></span></div><b class="principal">${valid?exact(budget):'—'}</b><p class="detail">${detail}</p><a href="${url}">${label}</a></article>`;
   }
   const bankText=valid?' Если разделить первоначальный вклад поровну и оставить место для процентов первого года, число банков при лимите 1,4 млн ₽ — '+Math.ceil(book.bank*(1+(ratesValid?rates.deposit:0))/1400000)+'.':'';
-  cards.push(card('Рублёвый вклад',book.bank,w[0],'Сюда входит остаток после покупки целых лотов. Сверьте ставку, срок и условия досрочного снятия.'+(ratesValid?bankText:''),'https://www.asv.org.ru/insurance','Страхование вкладов','#007C79'));
+  cards.push(card('Рублёвый вклад',book.bank,w[0],'Сюда входит остаток после покупки целых лотов. Сверьте ставку, срок и условия досрочного снятия.'+(ratesValid?bankText:''),'https://www.asv.org.ru/insurance','Страхование вкладов','#81c9af'));
   bonds.forEach((b,i)=>{
     if(!w[i+1])return;
-    cards.push(card(b.name,book.debt[i]*(b.clean+b.accrued),w[i+1],(valid?book.debt[i]+' шт. · ':'')+'Цена '+exact(b.clean)+' + накопленный купон '+exact(b.accrued)+'. Купон '+exact(b.coupon)+' каждые 182 дня. Погашение '+new Date(b.dates.at(-1)).toLocaleDateString('ru-RU',{timeZone:'UTC'})+'.',historyLink(b.id,'bonds','TQOB'),'Торги на Мосбирже','#17384C'));
+    cards.push(card(b.name,book.debt[i]*(b.clean+b.accrued),w[i+1],(valid?book.debt[i]+' шт. · ':'')+'Цена '+exact(b.clean)+' + накопленный купон '+exact(b.accrued)+'. Купон '+exact(b.coupon)+' каждые 182 дня. Погашение '+new Date(b.dates.at(-1)).toLocaleDateString('ru-RU',{timeZone:'UTC'})+'.',historyLink(b.id,'bonds','TQOB'),'Торги на Мосбирже','#93afd5'));
   });
   stocks.forEach((s,i)=>{
     if(!w[i+3])return;
-    cards.push(card(s.name,book.equity[i]*s.price,w[i+3],s.id+' · '+(valid?book.equity[i]+' шт. по ':'цена ')+exact(s.price)+'. '+s.why,historyLink(s.id,'shares','TQBR'),'Торги на Мосбирже','#C96A28'));
+    cards.push(card(s.name,book.equity[i]*s.price,w[i+3],s.id+' · '+(valid?book.equity[i]+' шт. по ':'цена ')+exact(s.price)+'. '+s.why,historyLink(s.id,'shares','TQBR'),'Торги на Мосбирже','#e8b379'));
   });
   get('assets').innerHTML = cards.join('');
   get('plan').innerHTML = rows.map((r,i)=>{
@@ -284,7 +339,7 @@ get('chips').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button) setAmount(Number(button.dataset.amount),true);
 });
-get('choices').addEventListener('change', event => { strategy = Number(event.target.value); render(); });
+get('strategy').addEventListener('change', event => { strategy = Number(event.target.value); render(); });
 get('terms').addEventListener('change', event => { years = Number(event.target.value); render(); });
 setAmount(amount,true);
 </script>
